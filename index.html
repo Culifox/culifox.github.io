@@ -4,190 +4,873 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Алина — таргетированная реклама и маркетинг</title>
-<meta name="description" content="Таргетированная реклама и маркетинг в Instagram и Facebook: не просто настройка, а система, которая приводит клиентов. Бесплатная консультация.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@1,500&family=Marck+Script&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@1,500&family=Marck+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@1,500&family=Marck+Script&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="image" href="foto-3.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css">
-<script>if(!/shot/.test(location.search))document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Воздушная база Fusion Academy + возвращённый бордовый и нежная пастель */
+    --bg:#F7F7F7;
+    --bg-alt:#F4F3EF;
+    --surface:#FFFFFF;
+
+    --ink:#262626;
+    --muted:#696465;
+    --subtle:#9C9496;
+
+    --burg:#6E1A2A;
+    --burg-hover:#591421;
+    --pink:#F3DFE1;
+    --pink-pale:#F9EFEF;
+    --pink-hover:#ECD0D3;
+    --powder:#BBD2E0;
+    --powder-soft:#DDE9EF;
+
+    --line:rgba(38,38,38,0.09);
+    --r:10px;
+    --r-sm:6px;
+    --r-pill:999px;
+    --shadow-soft:0 20px 44px -26px rgba(110,26,42,0.18);
+
+    --noise:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    letter-spacing:-0.015em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  main{overflow-x:hidden}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;min-width:0}
+
+  /* Типографика: новый Inter (Алине понравился больше!) */
+  h1,h2,h3{
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    line-height:1.06;
+    letter-spacing:-0.036em;
+    color:var(--ink);
+  }
+  h1 em,h2 em,h3 em{
+    font-style:italic;
+    font-weight:400;
+    letter-spacing:-0.025em;
+    color:var(--burg);
+  }
+  h2{font-size:clamp(34px,4.5vw,50px);margin-bottom:28px}
+  h3{font-size:22px;letter-spacing:-0.025em;line-height:1.2}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--burg);
+    opacity:0.85;
+    margin-bottom:12px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--burg)}
+  .section-head{margin-bottom:38px}
+  .section-head h2{margin-bottom:0}
+
+  section{padding:86px 0;position:relative}
+
+  /* Кнопки: чистые, плоские, без чёрных обводок */
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 26px;
+    border-radius:var(--r-sm);
+    text-decoration:none;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:15px;
+    letter-spacing:-0.015em;
+    border:none;
+    cursor:pointer;
+    transition:background-color 180ms ease, transform 160ms ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(0.98)}
+  .btn-burg{background:var(--burg);color:#fff}
+  .btn-burg:hover{background:var(--burg-hover)}
+  .btn-pink{background:var(--pink);color:var(--burg)}
+  .btn-pink:hover{background:var(--pink-hover)}
+  .btn-powder{background:var(--powder-soft);color:var(--ink)}
+  .btn-powder:hover{background:#cfe0ea}
+  .btn-white{background:var(--surface);color:var(--ink)}
+  .btn-white:hover{background:var(--bg-alt)}
+
+  /* Плавающая стеклянная шапка без рамок */
+  .header-wrap{
+    position:sticky;top:14px;z-index:30;padding:0 18px;margin-top:14px;
+  }
+  header{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:8px 10px;
+    background:rgba(247,247,247,0.80);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:var(--r-sm);
+    box-shadow:0 8px 30px -18px rgba(38,38,38,0.16);
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:8px;
+    text-decoration:none;
+    font-weight:600;font-size:14.5px;letter-spacing:-0.02em;
+    background:var(--pink);
+    color:var(--burg);
+    padding:8px 15px;
+    border-radius:var(--r-sm);
+    white-space:nowrap;
+  }
+  nav{
+    display:flex;align-items:center;gap:28px;
+    font-size:14px;font-weight:400;color:var(--muted);
+  }
+  nav a{text-decoration:none;transition:color 150ms ease;white-space:nowrap}
+  nav a:hover{color:var(--ink)}
+  .head-btn{padding:9px 16px;font-size:13.5px;font-weight:500}
+
+  /* 1. HERO */
+  .hero{padding:54px 0 74px}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.38fr 0.62fr;
+    gap:42px;
+    align-items:center;
+  }
+  .hero-text{min-width:0}
+  .hero h1{
+    font-size:clamp(34px,4.5vw,54px);
+    line-height:1.06;
+    letter-spacing:-0.04em;
+    margin-bottom:22px;
+  }
+  .h1-br{display:inline}
+  .hero h1 em{color:var(--burg);display:block;font-weight:400}
+  .hero p.lead{
+    font-size:17px;
+    color:var(--muted);
+    max-width:500px;
+    line-height:1.6;
+  }
+
+  /* Возвращённая «прикольная схема» тегов с волной и новыми цветами */
+  .tags{
+    position:relative;
+    margin-top:34px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px 12px;
+    max-width:500px;
+    padding:8px 0;
+  }
+  .wave{
+    position:absolute;
+    left:-6px;width:calc(100% + 12px);
+    top:50%;height:106px;
+    transform:translateY(-50%);
+    z-index:0;
+    pointer-events:none;
+  }
+  .pill{
+    position:relative;z-index:1;
+    display:inline-flex;align-items:center;
+    font-size:14.5px;font-weight:500;letter-spacing:-0.01em;
+    padding:8px 18px 9px;
+    border-radius:10px;
+    background:var(--pink);
+    color:var(--burg);
+    white-space:nowrap;
+    box-shadow:0 8px 18px -12px rgba(38,38,38,0.18);
+  }
+  .pill.powder{background:var(--powder-soft);color:#2b3e4a}
+  .pill.burg{background:var(--burg);color:#fff}
+  .pill.white{background:var(--surface);color:var(--ink)}
+  .pill .pin{
+    position:absolute;top:-5px;right:10px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--burg);
+    box-shadow:0 0 0 2px var(--bg);
+  }
+  .pill.powder .pin{background:#52748b}
+  .pill.burg .pin{background:var(--powder)}
+  .pill.white .pin{background:var(--pink-hover)}
+  .tags .pill:nth-of-type(1){transform:rotate(-4.5deg)}
+  .tags .pill:nth-of-type(2){transform:rotate(2.8deg) translateY(5px)}
+  .tags .pill:nth-of-type(3){transform:rotate(-2deg)}
+  .tags .pill:nth-of-type(4){transform:rotate(3.5deg)}
+  .tags .pill:nth-of-type(5){transform:rotate(-3deg) translateY(3px)}
+  .tags .pill:nth-of-type(6){transform:rotate(2deg)}
+
+  /* Фото — воздушное, чуть компактнее, с ленточкой culifox · таргет · маркетинг */
+  .hero-media{position:relative;max-width:335px;margin:0 auto;width:100%}
+  .photo-frame{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:var(--r-sm);
+    overflow:hidden;
+    background:var(--powder-soft);
+  }
+  .photo-frame img{
+    width:100%;height:100%;object-fit:cover;object-position:50% 80%;
+  }
+  .vf-soft{position:absolute;inset:12px;pointer-events:none;z-index:3}
+  .vf-soft i{position:absolute;width:16px;height:16px;border:1.5px solid rgba(255,255,255,0.72)}
+  .vf-soft i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+  .vf-soft i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+  .vf-soft i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+  .vf-soft i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+  .ribbon{
+    position:absolute;z-index:4;
+    left:-14px;bottom:-14px;
+    background:rgba(110,26,42,0.52);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.28);
+    color:#fff;
+    font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+    padding:9px 16px;
+    border-radius:var(--r-pill);
+    transform:rotate(-3deg);
+    white-space:nowrap;
+    box-shadow:0 12px 26px -14px rgba(38,38,38,0.35);
+  }
+
+  /* 2. ОБО МНЕ — старая цельная композиция, но воздушно и со шрифтом Inter */
+  .about-box{
+    background:var(--surface);
+    border-radius:var(--r);
+    padding:44px 46px;
+    box-shadow:var(--shadow-soft);
+  }
+  .about-lead{
+    font-size:clamp(20px,2.5vw,25px);
+    font-weight:500;
+    line-height:1.36;
+    letter-spacing:-0.025em;
+    color:var(--ink);
+    max-width:740px;
+    margin-bottom:28px;
+  }
+  .about-lead em{font-style:italic;color:var(--burg)}
+  .about-exp{
+    display:flex;align-items:center;gap:28px;
+    background:var(--powder-soft);
+    border-radius:var(--r-sm);
+    padding:26px 30px;
+    margin-bottom:24px;
+  }
+  .exp-num{
+    font-size:66px;font-weight:500;line-height:0.9;
+    letter-spacing:-0.05em;color:var(--burg);white-space:nowrap;
+  }
+  .exp-num em{font-style:italic;font-weight:400;font-size:52px}
+  .exp-text b{
+    display:block;font-size:17px;font-weight:600;color:var(--ink);margin-bottom:10px;
+  }
+  .path{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .path span{
+    font-size:13px;font-weight:500;padding:4px 12px;border-radius:var(--r-pill);
+    background:rgba(255,255,255,0.82);color:var(--ink);
+  }
+  .path span.on{background:var(--burg);color:#fff}
+  .path i{font-style:normal;color:var(--muted);font-size:13px}
+  .exp-text p{font-size:15px;color:#4a5862;line-height:1.5}
+  .about-facts{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  }
+  .about-facts > div{
+    background:var(--bg);
+    border-radius:var(--r-sm);
+    padding:18px 22px;
+  }
+  .about-facts b{
+    display:block;font-size:11.5px;font-weight:600;letter-spacing:0.06em;
+    text-transform:uppercase;color:var(--burg);margin-bottom:5px;
+  }
+  .about-facts span{font-size:15px;color:var(--ink)}
+
+  /* 3. МОЙ ПОДХОД — пастельно-голубой с бордовым акцентом */
+  .approach{
+    position:relative;
+    background:var(--powder-soft);
+    background-image:var(--noise);
+    border-radius:var(--r);
+    padding:60px 56px;
+    overflow:hidden;
+  }
+  .approach h2{
+    font-size:clamp(30px,4.2vw,44px);
+    max-width:680px;margin-bottom:16px;
+  }
+  .approach h2 em{color:var(--burg)}
+  .approach p.sub{
+    max-width:860px;font-size:17px;line-height:1.62;color:#354249;
+  }
+
+  /* 4. КАК Я РАБОТАЮ — обновлённая элегантная змейка с двойным шлейфом */
+  .way-wrap{
+    position:relative;
+    max-width:860px;
+    margin:10px auto 0;
+    padding:20px 0;
+  }
+  .way{
+    position:relative;
+    height:680px;
+  }
+  .way-svg{
+    position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;
+  }
+  .way-svg.m{display:none}
+  .ws{
+    position:absolute;transform:translateY(-50%);width:100%;
+  }
+  /* Двойная объёмная точка-узел на траектории */
+  .ws .node{
+    position:absolute;top:50%;transform:translate(-50%,-50%);
+    width:26px;height:26px;border-radius:50%;
+    background:var(--pink);
+    display:flex;align-items:center;justify-content:center;
+    z-index:2;
+    box-shadow:0 0 0 6px var(--bg);
+  }
+  .ws .node::after{
+    content:"";width:10px;height:10px;border-radius:50%;background:var(--burg);
+  }
+  .ws.alt .node{background:var(--powder)}
+  .ws.alt .node::after{background:#3e5c70}
+  .ws.l .node{left:40%}
+  .ws.r .node{left:60%}
+
+  .wt{
+    position:relative;
+    width:35%;
+    font-size:15px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+  .ws.l .wt{text-align:right;margin-left:0}
+  .ws.r .wt{text-align:left;margin-left:65%}
+  .wt .wn{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:600;letter-spacing:0.05em;
+    color:var(--burg);
+    background:var(--pink);
+    padding:3px 10px;
+    border-radius:var(--r-pill);
+    margin-bottom:8px;
+  }
+  .ws.alt .wt .wn{background:var(--powder-soft);color:#2d4554}
+  .wt b{
+    display:block;
+    font-size:21px;font-weight:500;letter-spacing:-0.025em;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+
+  /* 5. МОИ УСЛУГИ — как в старом варианте: фото слева + 2 карточки столбиком справа */
+  .svc{
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:32px;
+    align-items:start;
+  }
+  .svc-photo{
+    position:sticky;top:96px;
+  }
+  .svc-photo .photo-frame{
+    aspect-ratio:4/5;
+  }
+  .svc-photo .photo-frame img{object-position:50% 74%}
+  .svc-cards{display:flex;flex-direction:column;gap:22px}
+  .svc-card{
+    background:var(--surface);
+    border-radius:var(--r);
+    padding:34px 36px;
+    box-shadow:var(--shadow-soft);
+  }
+  .svc-card.pink{background:var(--pink-pale);box-shadow:none}
+  .tag-sm{
+    display:inline-flex;align-items:center;
+    font-size:12px;font-weight:500;letter-spacing:0.02em;
+    padding:5px 12px;border-radius:var(--r-pill);
+    background:var(--burg);color:#fff;
+    margin-bottom:16px;
+  }
+  .tag-sm.powder{background:var(--powder-soft);color:#2b3e4a}
+  .svc-card h3{font-size:24px;font-weight:500;margin-bottom:8px}
+  .svc-card p.d{font-size:15.5px;color:var(--muted);margin-bottom:20px}
+  .svc-card ul{list-style:none;margin-bottom:26px;display:flex;flex-direction:column;gap:10px}
+  .svc-card li{
+    position:relative;padding-left:18px;font-size:15px;color:var(--ink);line-height:1.45;
+  }
+  .svc-card li::before{
+    content:"✦";position:absolute;left:0;top:1px;font-size:11px;color:var(--burg);
+  }
+
+  /* Дополнительные услуги — ЗАМЕТНО ВЫДЕЛЕННЫЕ пастельные карточки */
+  .extra{margin-top:58px}
+  .extra-head{
+    display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    margin-bottom:22px;
+  }
+  .extra-head h3{font-size:30px;font-weight:500}
+  .extra-head .extra-badge{
+    font-size:13px;font-weight:500;color:var(--burg);
+    background:var(--pink);padding:6px 14px;border-radius:var(--r-pill);
+  }
+  .extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .extra-card{
+    border-radius:var(--r);
+    padding:30px 32px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  }
+  .extra-card.powder{background:var(--powder-soft)}
+  .extra-card.pink{background:var(--pink)}
+  .extra-card .ex-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .extra-card .ex-n{
+    font-size:12px;font-weight:600;color:#fff;background:var(--burg);
+    padding:4px 10px;border-radius:var(--r-pill);
+  }
+  .extra-card b{font-size:21px;font-weight:500;letter-spacing:-0.025em;color:var(--ink)}
+  .extra-card p{font-size:15px;color:#3d3a3b;line-height:1.55}
+  .extra-link{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    font-size:14px;font-weight:600;color:var(--burg);text-decoration:none;
+    border-bottom:1.5px solid rgba(110,26,42,0.35);padding-bottom:2px;
+  }
+  .extra-link:hover{border-color:var(--burg)}
+
+  /* 6. ОТЗЫВЫ */
+  .reviews-hint{display:none;font-size:13px;color:var(--muted);margin:-14px 0 14px}
+  .reviews{
+    display:grid;grid-template-columns:1.1fr 1fr 0.9fr;gap:20px;align-items:center;
+  }
+  .rv{background:var(--surface);border-radius:var(--r);padding:14px;box-shadow:0 16px 34px -24px rgba(38,38,38,0.16)}
+  .rv img{width:100%;height:auto;border-radius:4px}
+
+  /* 7. FAQ */
+  .faq{border-top:1px solid var(--line)}
+  details.fq{border-bottom:1px solid var(--line)}
+  details.fq summary{
+    list-style:none;cursor:pointer;
+    padding:22px 4px;
+    font-size:17.5px;font-weight:500;letter-spacing:-0.02em;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+  }
+  details.fq summary::-webkit-details-marker{display:none}
+  details.fq summary::after{
+    content:"+";font-size:24px;font-weight:300;color:var(--burg);
+    transition:transform 180ms ease;flex-shrink:0;
+  }
+  details.fq[open] summary::after{transform:rotate(45deg)}
+  details.fq p.ans{
+    padding:0 4px 22px;max-width:720px;
+    font-size:15.5px;color:var(--muted);line-height:1.6;
+  }
+
+  /* 8. ФИНАЛ — бордовый постер из v5 */
+  .final-box{
+    position:relative;
+    background:var(--burg);
+    background-image:var(--noise);
+    color:#fff;
+    border-radius:var(--r);
+    padding:76px 40px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .final-box .eyebrow{justify-content:center;color:rgba(255,255,255,0.72)}
+  .final-box .eyebrow .dot{background:var(--powder)}
+  .final-box h2{color:#fff;margin-bottom:16px}
+  .final-box h2 em{color:var(--pink);font-weight:400}
+  .final-box p{max-width:540px;margin:0 auto;font-size:17px;color:rgba(255,255,255,0.86);line-height:1.6}
+  .hl{
+    color:#fff;font-weight:500;
+    background:rgba(255,255,255,0.16);
+    padding:1px 8px;border-radius:5px;
+    white-space:nowrap;
+  }
+  .final-box .btns{justify-content:center}
+  .btn-glass{
+    background:rgba(255,255,255,0.14);
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.34);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+  .btn-glass:hover{background:rgba(255,255,255,0.24)}
+
+  /* ПОДВАЛ */
+  footer{
+    background:var(--bg-alt);
+    padding:40px 24px;
+    text-align:center;
+    font-size:14px;
+    color:var(--muted);
+  }
+  footer .links{
+    display:flex;justify-content:center;gap:26px;margin-bottom:14px;
+    font-weight:500;color:var(--ink);
+  }
+  footer .links a{text-decoration:none;opacity:0.8;transition:opacity 150ms ease}
+  footer .links a:hover{opacity:1;color:var(--burg)}
+  footer .legal{font-size:12.5px;color:var(--subtle)}
+
+  /* ТЕЛЕФОН */
+  @media (max-width:900px){
+    .wrap{padding:0 18px}
+    section{padding:60px 0}
+    nav{display:none}
+    .header-wrap{padding:0 14px;top:10px;margin-top:10px}
+
+    .hero{padding:30px 0 54px}
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .hero h1{font-size:32px}
+    .h1-br{display:none}
+    .hero h1 em{display:inline}
+    .hero p.lead{font-size:16px}
+    .hero-media{max-width:330px}
+    .ribbon{left:12px;bottom:-12px;font-size:12.5px;padding:8px 14px}
+
+    .about-box{padding:26px 20px}
+    .about-exp{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
+    .about-facts{grid-template-columns:1fr}
+
+    .approach{padding:38px 24px}
+
+    /* Элегантный маршрут на мобильном */
+    .way{height:660px;max-width:440px;margin:0 auto}
+    .way-svg.d{display:none}
+    .way-svg.m{display:block}
+    .ws.l .node{left:10%}
+    .ws.r .node{left:22%}
+    .ws.l .wt,.ws.r .wt{width:68%;margin-left:32%;text-align:left;font-size:14.5px}
+    .wt b{font-size:18.5px}
+
+    .svc{grid-template-columns:1fr}
+    .svc-photo{position:static;max-width:320px;margin:0 auto}
+    .svc-card{padding:26px 22px}
+    .extra-grid{grid-template-columns:1fr}
+    .extra-card{padding:24px 22px}
+
+    .reviews-hint{display:block}
+    .reviews{
+      display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+      gap:14px;padding-bottom:8px;
+      -webkit-overflow-scrolling:touch;
+    }
+    .rv{flex:0 0 84%;scroll-snap-align:start}
+
+    .final-box{padding:46px 22px}
+    .btns{flex-direction:column;align-items:stretch}
+    .btn{width:100%}
+    .head-btn{width:auto;padding:8px 14px;font-size:13px}
+  }
+</style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
+<div class="header-wrap">
+  <header>
+    <a class="brand" href="#">Алина</a>
     <nav>
-      <a class="hide-m" href="#about">Обо мне</a>
-      <a class="hide-m" href="#steps">Как работаю</a>
+      <a href="#about">Обо&nbsp;мне</a>
+      <a href="#steps">Как&nbsp;работаю</a>
       <a href="#services">Услуги</a>
-      <a class="hide-m" href="#reviews">Отзывы</a>
-      <a href="konsultaciya.html">Консультация</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
     </nav>
-    <a class="btn btn-main head-btn" href="#contact">Написать</a>
-  </div>
-</header>
+    <a class="btn btn-burg head-btn" href="#contact">Бесплатный разбор</a>
+  </header>
+</div>
 
 <main>
 
+<!-- 1. HERO -->
 <section class="hero">
-  <span class="blob" style="width:420px;height:420px;background:#F3E1E1;left:-160px;top:40px"></span>
-  <span class="blob" style="width:380px;height:380px;background:#DCE9F7;right:-120px;top:260px"></span>
   <div class="wrap">
-    <div>
-      <h1><span class="h1-top">Таргетированная реклама <br class="h1-br">и&nbsp;маркетинг</span> <em>в&nbsp;Instagram и&nbsp;Facebook</em></h1>
-      <p class="lead">Работая со мной, вы получаете не просто настройку рекламы. Я выстраиваю целую систему, которая приводит клиентов и увеличивает прибыль бизнеса</p>
-      <div class="tags">
-        <svg class="wave" viewBox="0 0 560 110" preserveAspectRatio="none" fill="none"><path d="M-10 70 C 80 0, 160 120, 270 50 S 450 0, 570 60" stroke="#6E1A2A" stroke-width="1.5"/></svg>
-        <span class="pill hot">таргет<i class="pin"></i></span>
-        <span class="pill blue">маркетинг<i class="pin"></i></span>
-        <span class="pill">воронки<i class="pin"></i></span>
-        <span class="pill blue">креативы<i class="pin"></i></span>
-        <span class="pill hot">аналитика<i class="pin"></i></span>
-        <span class="pill">ИИ-агенты<i class="pin"></i></span>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1>Таргетированная реклама<br class="h1-br"> и&nbsp;маркетинг <em>в&nbsp;Instagram и&nbsp;Facebook</em></h1>
+        <p class="lead">Помогаю стабильно получать заявки без&nbsp;слива бюджета. Сначала разбираюсь в&nbsp;продукте и&nbsp;профиле, потом делаю креативы, запускаю рекламу и&nbsp;смотрю, чтобы заявки доходили до&nbsp;продаж</p>
+
+        <div class="tags">
+          <svg class="wave" viewBox="0 0 560 110" preserveAspectRatio="none" fill="none">
+            <path d="M-10 70 C 80 0, 160 120, 270 50 S 450 0, 570 60" stroke="#BBD2E0" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+            <path d="M-10 70 C 80 0, 160 120, 270 50 S 450 0, 570 60" stroke="#6E1A2A" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.65"/>
+          </svg>
+          <span class="pill burg">таргет<i class="pin"></i></span>
+          <span class="pill powder">маркетинг<i class="pin"></i></span>
+          <span class="pill white">воронки<i class="pin"></i></span>
+          <span class="pill powder">креативы<i class="pin"></i></span>
+          <span class="pill">аналитика<i class="pin"></i></span>
+          <span class="pill white">ИИ-агенты<i class="pin"></i></span>
+        </div>
+
+        <div class="btns">
+          <a class="btn btn-burg" href="https://wa.me/375256062758?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!" target="_blank" rel="noopener">Написать в&nbsp;WhatsApp</a>
+          <a class="btn btn-pink" href="https://t.me/alina_culifox?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!" target="_blank" rel="noopener">Telegram</a>
+        </div>
       </div>
-      <div class="btns stack">
-        <a class="btn btn-main" href="https://wa.me/375256062758?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!" target="_blank" rel="noopener">Написать в WhatsApp</a>
-        <a class="btn btn-soft" href="https://t.me/alina_culifox?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!" target="_blank" rel="noopener">Telegram</a>
+
+      <div class="hero-media">
+        <div class="photo-frame">
+          <div class="vf-soft"><i></i><i></i><i></i><i></i></div>
+          <picture><source srcset="foto-3.webp" type="image/webp"><img src="foto-3.jpg" alt="Алина"></picture>
+        </div>
+        <span class="ribbon">culifox · таргет · маркетинг</span>
       </div>
-    </div>
-    <div class="photo-box">
-      <span class="shape"></span>
-      <svg class="clip" viewBox="0 0 34 80" fill="none"><path d="M24 22 V60 a9 9 0 0 1 -18 0 V14 a6 6 0 0 1 12 0 V56 a3 3 0 0 1 -6 0 V24" stroke="#A08A8D" stroke-width="3.5" stroke-linecap="round"/></svg>
-      <div class="photo">
-        <picture><source srcset="foto-3.webp" type="image/webp"><img src="foto-3.jpg" alt="Алина" width="800" height="1170" fetchpriority="high" style="object-position:50% 80%"></picture>
-      </div>
-      <span class="ribbon">@culifox ✦ таргет ✦ маркетинг</span>
     </div>
   </div>
 </section>
 
-<section class="about" id="about">
+<!-- 2. ОБО МНЕ -->
+<section id="about" style="padding-top:26px;padding-bottom:26px">
   <div class="wrap">
-    <span class="hand">познакомимся)</span>
-    <h2>Обо <em>мне</em></h2>
-    <div class="about-box win reveal">
-      <div class="dots"><i></i><i></i><i></i></div>
-      <p class="about-lead">Помогаю бизнесу и экспертам находить клиентов через рекламу в Instagram и Facebook</p>
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>познакомимся</span>
+      <h2>Обо <em>мне</em></h2>
+    </div>
+
+    <div class="about-box">
+      <p class="about-lead">Привет, я&nbsp;Алина. Помогаю бизнесу и&nbsp;экспертам находить клиентов через&nbsp;рекламу в&nbsp;<em>Instagram и&nbsp;Facebook</em></p>
+
       <div class="about-exp">
         <div class="exp-num">5<em>+</em></div>
         <div class="exp-text">
-          <b>лет опыта в маркетинге</b>
-          <div class="path"><span>СММ</span><i>→</i><span class="on">таргет</span></div>
-          <p>Поэтому смотрю на ваш бизнес всесторонне: не только на рекламный кабинет, но и на профиль, контент и переписку</p>
+          <b>лет опыта в&nbsp;маркетинге</b>
+          <div class="path">
+            <span>копирайтинг</span><i>→</i>
+            <span>СММ</span><i>→</i>
+            <span class="on">таргет</span>
+          </div>
+          <p>Поэтому смотрю на&nbsp;ваш бизнес целиком: не&nbsp;только на&nbsp;рекламный кабинет, но&nbsp;и&nbsp;на&nbsp;профиль, контент и&nbsp;переписки</p>
         </div>
       </div>
+
       <div class="about-facts">
-        <div><b>География</b><span>проекты из Европы, США и Беларуси</span></div>
-        <div><b>Ниши</b><span>локальный бизнес, B2B, эксперты и онлайн-проекты</span></div>
+        <div>
+          <b>География</b>
+          <span>проекты из&nbsp;Европы, США и&nbsp;Беларуси</span>
+        </div>
+        <div>
+          <b>Ниши</b>
+          <span>локальный бизнес, B2B, эксперты и&nbsp;онлайн-проекты</span>
+        </div>
       </div>
-      <p><strong class="hl">Не работаю «по шаблону».</strong> Сначала разбираюсь в вашем бизнесе: продукт, аудитория, конкуренты. И только потом собираю решение, которое подходит именно вам</p>
-      <p><strong class="hl">Постоянно учусь и тестирую новые подходы</strong>, чтобы ваша реклама работала по актуальным правилам, а не по прошлогодним схемам</p>
     </div>
   </div>
 </section>
 
-<section class="approach" style="padding-top:0">
+<!-- 3. МОЙ ПОДХОД -->
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="box reveal">
-      <span class="hand">мой подход</span>
-      <p class="big">Работая со мной, вы получаете не просто настройку рекламы. Я выстраиваю <em>целую систему</em>, которая приводит клиентов и увеличивает прибыль бизнеса</p>
-      <p class="sub">Дополнительно разбираю упаковку профиля и переписку со скриптами продаж: показываю, где теряются заявки и что докрутить, чтобы конверсия росла</p>
+    <div class="approach">
+      <span class="eyebrow"><span class="dot"></span>мой подход</span>
+      <h2>Не&nbsp;запускаю рекламу <em>вслепую</em></h2>
+      <p class="sub">Перед стартом смотрю профиль, контент и&nbsp;то, как&nbsp;вы отвечаете в&nbsp;директе. Если вижу, где будут теряться заявки, сначала докручиваем это вместе. А&nbsp;если реклама сейчас не&nbsp;окупится, честно скажу на&nbsp;разборе до&nbsp;оплаты</p>
     </div>
   </div>
 </section>
 
-<section id="steps" style="padding-top:10px">
+<!-- 4. КАК Я РАБОТАЮ — обновлённая воздушная змейка -->
+<section id="steps" style="padding-top:16px">
   <div class="wrap">
-    <span class="hand">шаг за шагом</span>
-    <h2>Как я <em>работаю</em></h2>
-    <div class="way reveal">
-      <svg class="way-line d" viewBox="0 0 100 600" preserveAspectRatio="none" fill="none"><path d="M38 50 C38 100,62 100,62 150 C62 200,38 200,38 250 C38 300,62 300,62 350 C62 400,38 400,38 450 C38 500,62 500,62 550" stroke="#6E1A2A" stroke-width="1.6" stroke-dasharray="6 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-      <svg class="way-line m" viewBox="0 0 100 600" preserveAspectRatio="none" fill="none"><path d="M9 50 C9 100,21 100,21 150 C21 200,9 200,9 250 C9 300,21 300,21 350 C21 400,9 400,9 450 C9 500,21 500,21 550" stroke="#6E1A2A" stroke-width="1.6" stroke-dasharray="6 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-      <div class="ws l" style="top:8.333%"><i></i><div class="wt"><span class="wn">01</span><b>Аудит</b>профиль, прошлая реклама и места, где теряются заявки</div></div>
-      <div class="ws r" style="top:25.000%"><i></i><div class="wt"><span class="wn">02</span><b>Анализ</b>рынок, продукт, аудитория и конкуренты</div></div>
-      <div class="ws l" style="top:41.667%"><i></i><div class="wt"><span class="wn">03</span><b>Стратегия</b>воронка продаж и план под ваши цели и бюджет</div></div>
-      <div class="ws r" style="top:58.333%"><i></i><div class="wt"><span class="wn">04</span><b>Креативы</b>тексты, ТЗ для съемки, фото- и видеомакеты</div></div>
-      <div class="ws l" style="top:75.000%"><i></i><div class="wt"><span class="wn">05</span><b>Запуск</b>настраиваю кампании и слежу за первыми результатами</div></div>
-      <div class="ws r" style="top:91.667%"><i></i><div class="wt"><span class="wn">06</span><b>Оптимизация</b>усиливаю то, что работает, и присылаю отчеты</div></div>
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>шаг за шагом</span>
+      <h2>Как я <em>работаю</em></h2>
+    </div>
+
+    <div class="way-wrap">
+      <div class="way">
+        <!-- Десктоп: двойной шлейф (мягкий голубой + тонкий бордовый пунктир) -->
+        <svg class="way-svg d" viewBox="0 0 100 600" preserveAspectRatio="none" fill="none">
+          <path d="M40 50 C40 105,60 95,60 150 C60 205,40 195,40 250 C40 305,60 295,60 350 C60 405,40 395,40 450 C40 505,60 495,60 550" stroke="#DDE9EF" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          <path d="M40 50 C40 105,60 95,60 150 C60 205,40 195,40 250 C40 305,60 295,60 350 C60 405,40 395,40 450 C40 505,60 495,60 550" stroke="#6E1A2A" stroke-width="1.6" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.6" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <!-- Мобильный -->
+        <svg class="way-svg m" viewBox="0 0 100 600" preserveAspectRatio="none" fill="none">
+          <path d="M10 50 C10 105,22 95,22 150 C22 205,10 195,10 250 C10 305,22 295,22 350 C22 405,10 395,10 450 C10 505,22 495,22 550" stroke="#DDE9EF" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          <path d="M10 50 C10 105,22 95,22 150 C22 205,10 195,10 250 C10 305,22 295,22 350 C22 405,10 395,10 450 C10 505,22 495,22 550" stroke="#6E1A2A" stroke-width="1.5" stroke-dasharray="5 7" stroke-linecap="round" opacity="0.6" vector-effect="non-scaling-stroke"/>
+        </svg>
+
+        <div class="ws l" style="top:8.333%">
+          <span class="node"></span>
+          <div class="wt"><span class="wn">01</span><b>Аудит</b>Профиль, прошлая реклама и&nbsp;места, где теряются заявки</div>
+        </div>
+        <div class="ws r alt" style="top:25%">
+          <span class="node"></span>
+          <div class="wt"><span class="wn">02</span><b>Анализ</b>Рынок, продукт, аудитория и&nbsp;конкуренты</div>
+        </div>
+        <div class="ws l" style="top:41.667%">
+          <span class="node"></span>
+          <div class="wt"><span class="wn">03</span><b>Стратегия</b>Воронка продаж и&nbsp;план под&nbsp;ваши цели и&nbsp;бюджет</div>
+        </div>
+        <div class="ws r alt" style="top:58.333%">
+          <span class="node"></span>
+          <div class="wt"><span class="wn">04</span><b>Креативы</b>Тексты, ТЗ для&nbsp;съёмки, фото- и&nbsp;видеомакеты</div>
+        </div>
+        <div class="ws l" style="top:75%">
+          <span class="node"></span>
+          <div class="wt"><span class="wn">05</span><b>Запуск</b>Настраиваю кампании и&nbsp;слежу за&nbsp;первыми результатами</div>
+        </div>
+        <div class="ws r alt" style="top:91.667%">
+          <span class="node"></span>
+          <div class="wt"><span class="wn">06</span><b>Оптимизация</b>Усиливаю то, что работает, и&nbsp;присылаю отчёты</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="services">
+<!-- 5. МОИ УСЛУГИ — как в старом варианте -->
+<section id="services" style="padding-top:20px">
   <div class="wrap">
-    <span class="hand">чем могу помочь</span>
-    <h2>Мои <em>услуги</em></h2>
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>чем могу помочь</span>
+      <h2>Мои <em>услуги</em></h2>
+    </div>
+
     <div class="svc">
-      <div class="svc-photo reveal">
-        <span class="shape"></span>
-        <div class="photo"><picture><source srcset="foto-4.webp" type="image/webp"><img src="foto-4.jpg" alt="Алина" width="800" height="1182" loading="lazy" decoding="async" style="object-position:50% 75%"></picture></div>
+      <div class="svc-photo">
+        <div class="photo-frame">
+          <div class="vf-soft"><i></i><i></i><i></i><i></i></div>
+          <picture><source srcset="foto-4.webp" type="image/webp"><img src="foto-4.jpg" alt="Алина"></picture>
+        </div>
       </div>
+
       <div class="svc-cards">
-        <div class="win card reveal">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <span class="pill hot">для бизнеса и экспертов</span>
+        <div class="svc-card">
+          <span class="tag-sm">для бизнеса и&nbsp;экспертов</span>
           <h3>Настройка таргетированной рекламы</h3>
-          <p class="d">Беру рекламу на себя: от анализа до результата</p>
+          <p class="d">Беру рекламу на&nbsp;себя: от&nbsp;анализа до&nbsp;результата</p>
           <ul>
-            <li>Аудит профиля и рекомендации по исправлению ошибок</li>
-            <li>Анализ рынка, продукта, аудитории и конкурентов</li>
-            <li>Воронки продаж и стратегия продвижения</li>
-            <li>Тексты и макеты для Instagram и Facebook</li>
+            <li>Аудит профиля и&nbsp;рекомендации по&nbsp;исправлению ошибок</li>
+            <li>Анализ рынка, продукта, аудитории и&nbsp;конкурентов</li>
+            <li>Воронки продаж и&nbsp;стратегия продвижения</li>
+            <li>Тексты и&nbsp;макеты для&nbsp;Instagram и&nbsp;Facebook</li>
             <li>Запуск, оптимизация, масштабирование</li>
-            <li>Постоянная отчетность</li>
+            <li>Постоянная отчётность</li>
           </ul>
-          <div class="card-btns"><a class="btn btn-main" href="https://wa.me/375256062758?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" target="_blank" rel="noopener">Обсудить в WhatsApp</a><a class="btn btn-soft" href="https://t.me/alina_culifox?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" target="_blank" rel="noopener">Telegram</a></div>
+          <div class="btns" style="margin-top:0">
+            <a class="btn btn-burg" href="https://wa.me/375256062758?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" target="_blank" rel="noopener">Обсудить в&nbsp;WhatsApp</a>
+            <a class="btn btn-pink" href="https://t.me/alina_culifox?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" target="_blank" rel="noopener">Telegram</a>
+          </div>
         </div>
-        <div class="win pk card reveal">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <span class="pill blue">хочу сам(а)</span>
+
+        <div class="svc-card pink">
+          <span class="tag-sm powder">хочу сам(а)</span>
           <h3>Консультация: настрой таргет сам</h3>
-          <p class="d">Если бюджета на таргетолога нет или хочется запуститься самостоятельно. Разберемся с рекламой по шагам, а первый запуск проведем вместе</p>
+          <p class="d">Если бюджета на&nbsp;таргетолога нет или&nbsp;хочется запуститься самостоятельно. Разберёмся с&nbsp;рекламой по&nbsp;шагам, а&nbsp;первый запуск проведём вместе</p>
           <ul>
-            <li>Что снимать и публиковать, чтобы шли заявки</li>
-            <li>Как настроить рекламу и не потеряться в кабинете</li>
+            <li>Что снимать и&nbsp;публиковать, чтобы шли заявки</li>
+            <li>Как настроить рекламу и&nbsp;не&nbsp;потеряться в&nbsp;кабинете</li>
             <li>Как отслеживать эффективность</li>
-            <li>Почему клиенты сливаются в переписке</li>
+            <li>Почему клиенты сливаются в&nbsp;переписке</li>
           </ul>
-          <a class="btn btn-soft" href="konsultaciya.html">Подробнее о консультации</a>
+          <a class="btn btn-white" href="konsultaciya.html" style="align-self:flex-start">Подробнее о&nbsp;консультации →</a>
         </div>
       </div>
     </div>
 
+    <!-- Дополнительные услуги — теперь заметные и контрастные! -->
     <div class="extra">
-      <h3 class="extra-title">Дополнительные <em>услуги</em></h3>
-      <p class="extra-note">✦ Доступны по запросу, формат и стоимость обсуждаем индивидуально</p>
+      <div class="extra-head">
+        <h3>Дополнительные <em>услуги</em></h3>
+        <span class="extra-badge">✦ Доступны по&nbsp;запросу, формат и&nbsp;стоимость обсуждаем индивидуально</span>
+      </div>
       <div class="extra-grid">
-        <div class="extra-item reveal"><span class="ex-n">01</span><div><b>Маркетинг под ключ</b>Если нужен не только таргет: беру на себя маркетинг проекта целиком, от анализа ниши и стратегии до запуска и аналитики. Могу запустить проект с нуля</div></div>
-        <div class="extra-item reveal"><span class="ex-n">02</span><div><b>AI-автоматизация бизнеса</b>Настраиваю текстовых и голосовых ИИ-агентов: они отвечают клиентам, принимают заявки и забирают на себя рутину</div></div>
+        <div class="extra-card powder">
+          <div>
+            <div class="ex-top">
+              <span class="ex-n">01</span>
+              <b>Маркетинг под&nbsp;ключ</b>
+            </div>
+            <p>Если нужен не&nbsp;только таргет: беру на&nbsp;себя маркетинг проекта целиком, от&nbsp;анализа ниши и&nbsp;стратегии до&nbsp;запуска и&nbsp;аналитики. Могу запустить проект с&nbsp;нуля</p>
+          </div>
+          <a class="extra-link" href="#contact">Обсудить проект →</a>
+        </div>
+        <div class="extra-card pink">
+          <div>
+            <div class="ex-top">
+              <span class="ex-n">02</span>
+              <b>AI-автоматизация бизнеса</b>
+            </div>
+            <p>Настраиваю текстовых и&nbsp;голосовых ИИ-агентов: они отвечают клиентам, принимают заявки и&nbsp;забирают на&nbsp;себя рутину</p>
+          </div>
+          <a class="extra-link" href="#contact">Обсудить задачу →</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="reviews" style="padding-top:0">
+<!-- 6. ОТЗЫВЫ -->
+<section id="reviews" style="padding-top:16px">
   <div class="wrap">
-    <span class="hand">мне пишут</span>
-    <h2>Отзывы <em>клиентов</em></h2>
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>мне пишут</span>
+      <h2>Отзывы <em>клиентов</em></h2>
+    </div>
+    <p class="reviews-hint">листайте отзывы вправо →</p>
     <div class="reviews">
-      <figure class="rv"><picture><source srcset="otzyvy/otzyv-3.webp" type="image/webp"><img src="otzyvy/otzyv-3.jpg" alt="Отзыв клиентки" width="558" height="684" decoding="async"></picture></figure>
-      <figure class="rv"><picture><source srcset="otzyvy/otzyv-2.webp" type="image/webp"><img src="otzyvy/otzyv-2.jpg" alt="Отзыв клиентки" width="479" height="383" decoding="async"></picture></figure>
-      <figure class="rv"><picture><source srcset="otzyvy/otzyv-1.webp" type="image/webp"><img src="otzyvy/otzyv-1.jpg" alt="Отзыв клиента" width="359" height="350" decoding="async"></picture></figure>
+      <figure class="rv"><picture><source srcset="otzyvy/otzyv-3.webp" type="image/webp"><img src="otzyvy/otzyv-3.jpg" alt="Отзыв клиентки"></picture></figure>
+      <figure class="rv"><picture><source srcset="otzyvy/otzyv-2.webp" type="image/webp"><img src="otzyvy/otzyv-2.jpg" alt="Отзыв клиентки"></picture></figure>
+      <figure class="rv"><picture><source srcset="otzyvy/otzyv-1.webp" type="image/webp"><img src="otzyvy/otzyv-1.jpg" alt="Отзыв клиента"></picture></figure>
     </div>
   </div>
 </section>
 
-<section class="final" id="contact" style="padding-top:0">
+<!-- 7. FAQ -->
+<section id="faq" style="padding-top:16px">
   <div class="wrap">
-    <div class="inner reveal">
-      <span class="hand" style="color:var(--navy)">консультация</span>
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>частые вопросы</span>
+      <h2>Что спрашивают <em>до&nbsp;старта</em></h2>
+    </div>
+    <div class="faq">
+      <details class="fq">
+        <summary>Какой бюджет нужен на&nbsp;рекламу?</summary>
+        <p class="ans">Зависит от&nbsp;ниши, города и&nbsp;цели. На&nbsp;бесплатном разборе посчитаем адекватный тестовый бюджет именно под&nbsp;ваш проект.</p>
+      </details>
+      <details class="fq">
+        <summary>Работаете ли вы за&nbsp;процент от&nbsp;продаж?</summary>
+        <p class="ans">Нет, работаю за&nbsp;фиксированную оплату. Так честнее и&nbsp;для вас, и&nbsp;для меня: я&nbsp;отвечаю за&nbsp;трафик и&nbsp;качество заявок, а&nbsp;финальная продажа зависит от&nbsp;продукта, цены и&nbsp;обработки в&nbsp;директе.</p>
+      </details>
+      <details class="fq">
+        <summary>Когда появятся первые заявки?</summary>
+        <p class="ans">Обычно первые отклики приходят уже в&nbsp;первые дни после запуска. Стабильная картина по&nbsp;цене заявки складывается за&nbsp;2–3 недели тестов и&nbsp;оптимизации.</p>
+      </details>
+      <details class="fq">
+        <summary>А&nbsp;если профиль ещё не&nbsp;упакован или&nbsp;нет готовых фото и&nbsp;видео?</summary>
+        <p class="ans">Это не&nbsp;проблема. Перед запуском разберу профиль, дам список конкретных правок и&nbsp;составлю ТЗ для&nbsp;съёмки, чтобы не&nbsp;тратить бюджет на&nbsp;сырую страницу.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ФИНАЛ -->
+<section id="contact" style="padding-top:16px">
+  <div class="wrap">
+    <div class="final-box">
+      <div class="vf-soft"><i></i><i></i><i></i><i></i></div>
+      <span class="eyebrow"><span class="dot"></span>бесплатный разбор</span>
       <h2>Хотите больше <em>заявок?</em></h2>
-      <p>Напишите мне слово <b class="hl">«консультация»</b> в WhatsApp или Telegram. На бесплатной встрече разберу ваш проект и покажу, как таргет может увеличить поток заявок именно в вашем бизнесе</p>
-      <div class="btns stack center">
-        <a class="btn btn-main" href="https://wa.me/375256062758?text=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F" target="_blank" rel="noopener">Написать в WhatsApp</a>
-        <a class="btn btn-soft" href="https://t.me/alina_culifox?text=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F" target="_blank" rel="noopener">Написать в Telegram</a>
+      <p>Напишите мне в&nbsp;WhatsApp или&nbsp;Telegram, договоримся на&nbsp;<span class="hl">бесплатный разбор</span> на&nbsp;15–20 минут. Разберу ваш профиль и&nbsp;проект и&nbsp;честно скажу, с&nbsp;чего лучше начать</p>
+      <div class="btns">
+        <a class="btn btn-white" href="https://wa.me/375256062758?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener">Записаться в&nbsp;WhatsApp</a>
+        <a class="btn btn-glass" href="https://t.me/alina_culifox?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80" target="_blank" rel="noopener">Записаться в&nbsp;Telegram</a>
       </div>
     </div>
   </div>
@@ -196,26 +879,13 @@
 </main>
 
 <footer>
-  <a href="https://www.instagram.com/culifox/" target="_blank" rel="noopener">Instagram</a>
-  <a href="https://t.me/alina_culifox" target="_blank" rel="noopener">Telegram</a>
-  <a href="https://wa.me/375256062758" target="_blank" rel="noopener">WhatsApp</a>
-  <p class="legal">Алина Аникеева, плательщик налога на профессиональный доход, <span style="white-space:nowrap">УНП АЕ5107228</span></p>
+  <div class="links">
+    <a href="https://www.instagram.com/culifox/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://t.me/alina_culifox" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://wa.me/375256062758" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <p class="legal">Алина Аникеева, плательщик налога на&nbsp;профессиональный доход, <span style="white-space:nowrap">УНП&nbsp;АЕ5107228</span></p>
 </footer>
 
-<script>
-(function(){
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(!en.isIntersecting)return;
-      var el=en.target, sib=Array.prototype.indexOf.call(el.parentNode.children,el);
-      el.style.transitionDelay=Math.min(sib,5)*60+'ms';
-      el.classList.add('in'); io.unobserve(el);
-    });
-  },{rootMargin:'0px 0px -60px 0px'});
-  els.forEach(function(e){io.observe(e)});
-})();
-</script>
 </body>
 </html>
