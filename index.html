@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* Воздушная база Fusion Academy + возвращённый бордовый и нежная пастель */
+    /* Воздушная база Fusion Academy + возвращенный бордовый и нежная пастель */
     --bg:#F7F7F7;
     --bg-alt:#F4F3EF;
     --surface:#FFFFFF;
@@ -81,7 +81,7 @@
 
   section{padding:86px 0;position:relative}
 
-  /* Кнопки: чистые, плоские, без чёрных обводок */
+  /* Кнопки: чистые, плоские, без черных обводок */
   .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -163,7 +163,7 @@
     line-height:1.6;
   }
 
-  /* Возвращённая «прикольная схема» тегов с волной и новыми цветами */
+  /* Возвращенная «прикольная схема» тегов с волной и новыми цветами */
   .tags{
     position:relative;
     margin-top:34px;
@@ -317,7 +317,7 @@
     max-width:860px;font-size:17px;line-height:1.62;color:#354249;
   }
 
-  /* 4. КАК Я РАБОТАЮ — обновлённая элегантная змейка с двойным шлейфом */
+  /* 4. КАК Я РАБОТАЮ — обновленная элегантная змейка с двойным шлейфом */
   .way-wrap{
     position:relative;
     max-width:860px;
@@ -335,7 +335,7 @@
   .ws{
     position:absolute;transform:translateY(-50%);width:100%;
   }
-  /* Двойная объёмная точка-узел на траектории */
+  /* Двойная объемная точка-узел на траектории */
   .ws .node{
     position:absolute;top:50%;transform:translate(-50%,-50%);
     width:26px;height:26px;border-radius:50%;
@@ -519,55 +519,130 @@
   footer .links a:hover{opacity:1;color:var(--burg)}
   footer .legal{font-size:12.5px;color:var(--subtle)}
 
+  /* Мобильная кнопка «Подробнее ▾» (на веб-версии скрыта) */
+  .mob-acc-btn{
+    display:none;
+    align-items:center;gap:6px;
+    background:transparent;border:0;padding:0;
+    font-family:'Inter',sans-serif;
+    font-size:14px;font-weight:600;color:var(--burg);
+    cursor:pointer;margin-bottom:14px;
+  }
+  .mob-acc-btn .arr{font-size:12px;transition:transform 160ms ease}
+  .mob-acc-btn[aria-expanded="true"] .arr{transform:rotate(180deg)}
+
   /* ТЕЛЕФОН */
   @media (max-width:900px){
-    .wrap{padding:0 18px}
-    section{padding:60px 0}
+    .wrap{padding:0 16px}
+    section{padding:30px 0}
     nav{display:none}
-    .header-wrap{padding:0 14px;top:10px;margin-top:10px}
+    .header-wrap{padding:0 12px;top:8px;margin-top:8px}
+    header{padding:7px 9px}
+    .brand{padding:7px 12px;font-size:13.5px}
 
-    .hero{padding:30px 0 54px}
-    .hero-grid{grid-template-columns:1fr;gap:38px}
-    .hero h1{font-size:32px}
+    /* Hero — чисто и компактно, без тегов и верхних кнопок */
+    .hero{padding:18px 0 24px}
+    .hero-grid{grid-template-columns:1fr;gap:18px}
+    .hero h1{font-size:27px;line-height:1.12;margin-bottom:12px}
     .h1-br{display:none}
     .hero h1 em{display:inline}
-    .hero p.lead{font-size:16px}
-    .hero-media{max-width:330px}
-    .ribbon{left:12px;bottom:-12px;font-size:12.5px;padding:8px 14px}
+    .hero p.lead{font-size:14.5px;line-height:1.5}
+    .hero .tags{display:none}
+    .hero .btns{display:none}
+    .hero-media{max-width:210px}
+    .photo-frame{aspect-ratio:4/5}
+    .ribbon{left:50%;transform:translateX(-50%) rotate(-2deg);bottom:-10px;font-size:10px;padding:6px 12px}
 
-    .about-box{padding:26px 20px}
-    .about-exp{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
-    .about-facts{grid-template-columns:1fr}
+    /* Заголовки секций компактнее */
+    .section-head{margin-bottom:16px}
+    h2{font-size:28px;margin-bottom:14px}
+    .eyebrow{font-size:11px;margin-bottom:6px}
 
-    .approach{padding:38px 24px}
+    /* Обо мне — компактно, факты в 2 колонки */
+    #about{padding-top:18px !important;padding-bottom:14px !important}
+    .about-box{padding:20px 18px}
+    .about-lead{font-size:17px;line-height:1.35;margin-bottom:16px}
+    .about-exp{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;margin-bottom:12px}
+    .exp-num{font-size:40px}
+    .exp-num em{font-size:32px}
+    .exp-text b{font-size:14.5px;margin-bottom:6px}
+    .path{gap:5px;margin-bottom:6px}
+    .path span{font-size:11.5px;padding:2px 8px}
+    .exp-text p{font-size:12.5px;line-height:1.4}
+    .about-facts{grid-template-columns:1fr 1fr;gap:10px}
+    .about-facts > div{padding:12px 13px}
+    .about-facts b{font-size:10px;margin-bottom:3px}
+    .about-facts span{font-size:12.5px;line-height:1.35;display:block}
 
-    /* Элегантный маршрут на мобильном */
-    .way{height:660px;max-width:440px;margin:0 auto}
+    /* Мой подход */
+    .approach{padding:24px 20px}
+    .approach h2{font-size:25px;margin-bottom:10px}
+    .approach p.sub{font-size:14px;line-height:1.5}
+
+    /* Как я работаю — воздушная змейка, без «шаг за шагом» */
+    #steps .eyebrow{display:none}
+    .way-wrap{margin-top:0;padding:6px 0}
+    .way{height:490px;max-width:400px;margin:0 auto}
     .way-svg.d{display:none}
     .way-svg.m{display:block}
     .ws.l .node{left:10%}
     .ws.r .node{left:22%}
-    .ws.l .wt,.ws.r .wt{width:68%;margin-left:32%;text-align:left;font-size:14.5px}
-    .wt b{font-size:18.5px}
+    .ws .node{width:22px;height:22px}
+    .ws .node::after{width:8px;height:8px}
+    .ws.l .wt,.ws.r .wt{width:68%;margin-left:32%;text-align:left;font-size:13px;line-height:1.35}
+    .wt .wn{font-size:10.5px;padding:2px 8px;margin-bottom:4px}
+    .wt b{font-size:16.5px;margin-bottom:2px}
 
-    .svc{grid-template-columns:1fr}
-    .svc-photo{position:static;max-width:320px;margin:0 auto}
-    .svc-card{padding:26px 22px}
-    .extra-grid{grid-template-columns:1fr}
-    .extra-card{padding:24px 22px}
+    /* Услуги — без второго фото, списки свернуты в «Подробнее ▾» */
+    .svc{grid-template-columns:1fr;gap:0}
+    .svc-photo{display:none}
+    .svc-cards{gap:14px}
+    .svc-card{padding:20px 18px}
+    .tag-sm{font-size:11px;padding:4px 10px;margin-bottom:10px}
+    .svc-card h3{font-size:19px;margin-bottom:5px}
+    .svc-card p.d{font-size:13.5px;margin-bottom:12px;line-height:1.45}
+    .mob-acc-btn{display:inline-flex}
+    .svc-card ul{display:none;gap:8px;margin-bottom:16px}
+    .svc-card ul.is-open{display:flex}
+    .svc-card li{font-size:13.5px;line-height:1.4}
+    .svc-card .btns{margin-top:2px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .svc-card .btn{padding:11px 10px;font-size:13px;width:100%}
 
-    .reviews-hint{display:block}
+    /* Доп. услуги — компактно */
+    .extra{margin-top:26px}
+    .extra-head{margin-bottom:12px;gap:8px}
+    .extra-head h3{font-size:22px}
+    .extra-head .extra-badge{font-size:11.5px;padding:5px 11px}
+    .extra-grid{grid-template-columns:1fr;gap:10px}
+    .extra-card{padding:18px 18px;gap:10px}
+    .extra-card .ex-top{margin-bottom:6px;gap:8px}
+    .extra-card b{font-size:17px}
+    .extra-card p{font-size:13.5px;line-height:1.45}
+    .extra-link{font-size:13px}
+
+    /* Отзывы */
+    .reviews-hint{display:block;font-size:12px;margin:-8px 0 10px}
     .reviews{
       display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
-      gap:14px;padding-bottom:8px;
+      gap:12px;padding-bottom:6px;
       -webkit-overflow-scrolling:touch;
     }
-    .rv{flex:0 0 84%;scroll-snap-align:start}
+    .rv{flex:0 0 82%;scroll-snap-align:start;padding:10px}
 
-    .final-box{padding:46px 22px}
-    .btns{flex-direction:column;align-items:stretch}
-    .btn{width:100%}
-    .head-btn{width:auto;padding:8px 14px;font-size:13px}
+    /* FAQ */
+    details.fq summary{padding:16px 2px;font-size:15px}
+    details.fq p.ans{padding:0 2px 16px;font-size:14px}
+
+    /* Финал — кнопки в один ряд */
+    .final-box{padding:34px 18px}
+    .final-box h2{font-size:26px;margin-bottom:10px}
+    .final-box p{font-size:14.5px;line-height:1.5}
+    .final-box .btns{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .final-box .btn{padding:12px 10px;font-size:13px;width:100%}
+    .head-btn{width:auto;padding:7px 12px;font-size:12px}
+
+    footer{padding:26px 16px}
+    footer .links{gap:20px;margin-bottom:10px;font-size:13.5px}
   }
 </style>
 </head>
@@ -676,7 +751,7 @@
   </div>
 </section>
 
-<!-- 4. КАК Я РАБОТАЮ — обновлённая воздушная змейка -->
+<!-- 4. КАК Я РАБОТАЮ — обновленная воздушная змейка -->
 <section id="steps" style="padding-top:16px">
   <div class="wrap">
     <div class="section-head">
@@ -711,7 +786,7 @@
         </div>
         <div class="ws r alt" style="top:58.333%">
           <span class="node"></span>
-          <div class="wt"><span class="wn">04</span><b>Креативы</b>Тексты, ТЗ для&nbsp;съёмки, фото- и&nbsp;видеомакеты</div>
+          <div class="wt"><span class="wn">04</span><b>Креативы</b>Тексты, ТЗ для&nbsp;съемки, фото- и&nbsp;видеомакеты</div>
         </div>
         <div class="ws l" style="top:75%">
           <span class="node"></span>
@@ -719,7 +794,7 @@
         </div>
         <div class="ws r alt" style="top:91.667%">
           <span class="node"></span>
-          <div class="wt"><span class="wn">06</span><b>Оптимизация</b>Усиливаю то, что работает, и&nbsp;присылаю отчёты</div>
+          <div class="wt"><span class="wn">06</span><b>Оптимизация</b>Усиливаю то, что работает, и&nbsp;присылаю отчеты</div>
         </div>
       </div>
     </div>
@@ -747,13 +822,14 @@
           <span class="tag-sm">для бизнеса и&nbsp;экспертов</span>
           <h3>Настройка таргетированной рекламы</h3>
           <p class="d">Беру рекламу на&nbsp;себя: от&nbsp;анализа до&nbsp;результата</p>
+          <button class="mob-acc-btn" type="button" aria-expanded="false" onclick="toggleSvc(this)">Подробнее <span class="arr">▾</span></button>
           <ul>
             <li>Аудит профиля и&nbsp;рекомендации по&nbsp;исправлению ошибок</li>
             <li>Анализ рынка, продукта, аудитории и&nbsp;конкурентов</li>
             <li>Воронки продаж и&nbsp;стратегия продвижения</li>
             <li>Тексты и&nbsp;макеты для&nbsp;Instagram и&nbsp;Facebook</li>
             <li>Запуск, оптимизация, масштабирование</li>
-            <li>Постоянная отчётность</li>
+            <li>Постоянная отчетность</li>
           </ul>
           <div class="btns" style="margin-top:0">
             <a class="btn btn-burg" href="https://wa.me/375256062758?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82" target="_blank" rel="noopener">Обсудить в&nbsp;WhatsApp</a>
@@ -764,7 +840,8 @@
         <div class="svc-card pink">
           <span class="tag-sm powder">хочу сам(а)</span>
           <h3>Консультация: настрой таргет сам</h3>
-          <p class="d">Если бюджета на&nbsp;таргетолога нет или&nbsp;хочется запуститься самостоятельно. Разберёмся с&nbsp;рекламой по&nbsp;шагам, а&nbsp;первый запуск проведём вместе</p>
+          <p class="d">Если бюджета на&nbsp;таргетолога нет или&nbsp;хочется запуститься самостоятельно. Разберемся с&nbsp;рекламой по&nbsp;шагам, а&nbsp;первый запуск проведем вместе</p>
+          <button class="mob-acc-btn" type="button" aria-expanded="false" onclick="toggleSvc(this)">Подробнее <span class="arr">▾</span></button>
           <ul>
             <li>Что снимать и&nbsp;публиковать, чтобы шли заявки</li>
             <li>Как настроить рекламу и&nbsp;не&nbsp;потеряться в&nbsp;кабинете</li>
@@ -845,8 +922,8 @@
         <p class="ans">Обычно первые отклики приходят уже в&nbsp;первые дни после запуска. Стабильная картина по&nbsp;цене заявки складывается за&nbsp;2–3 недели тестов и&nbsp;оптимизации.</p>
       </details>
       <details class="fq">
-        <summary>А&nbsp;если профиль ещё не&nbsp;упакован или&nbsp;нет готовых фото и&nbsp;видео?</summary>
-        <p class="ans">Это не&nbsp;проблема. Перед запуском разберу профиль, дам список конкретных правок и&nbsp;составлю ТЗ для&nbsp;съёмки, чтобы не&nbsp;тратить бюджет на&nbsp;сырую страницу.</p>
+        <summary>А&nbsp;если профиль еще не&nbsp;упакован или&nbsp;нет готовых фото и&nbsp;видео?</summary>
+        <p class="ans">Это не&nbsp;проблема. Перед запуском разберу профиль, дам список конкретных правок и&nbsp;составлю ТЗ для&nbsp;съемки, чтобы не&nbsp;тратить бюджет на&nbsp;сырую страницу.</p>
       </details>
     </div>
   </div>
@@ -878,5 +955,13 @@
   <p class="legal">Алина Аникеева, плательщик налога на&nbsp;профессиональный доход, <span style="white-space:nowrap">УНП&nbsp;АЕ5107228</span></p>
 </footer>
 
+<script>
+function toggleSvc(btn){
+  var ul = btn.nextElementSibling;
+  if(!ul) return;
+  var open = ul.classList.toggle('is-open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+</script>
 </body>
 </html>
